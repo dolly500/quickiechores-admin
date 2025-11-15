@@ -1,0 +1,265 @@
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: black;
+  border-right: 1px solid #e5e7eb;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+/* Section Styling */
+.sidebar-section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: black;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px 20px;
+  padding-bottom: 5px;
+}
+
+/* Sidebar Options */
+.sidebar-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: #374151;
+  font-weight: 400;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-option img {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+/* Hover State */
+.sidebar-option:hover {
+  color: #1f2937;
+}
+
+.sidebar-option:hover img {
+  opacity: 1;
+}
+
+/* Active State */
+.sidebar-option.active {
+  color: #dc2626;
+  border-left: 3px solid #dc2626;
+  font-weight: 400;
+}
+
+.sidebar-option.active img {
+  opacity: 1;
+  filter: hue-rotate(0deg) saturate(1.5);
+}
+
+/* Special styling for certain menu items */
+.sidebar-option:has(p:contains("Providers")) {
+  background-color: #fef3f2;
+  color: #dc2626;
+  border-left: 3px solid #dc2626;
+  font-weight: 400;
+}
+
+/* Status indicators (like the pink dots in the image) */
+.sidebar-option::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: #ec4899;
+  border-radius: 50%;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-option.has-notification::after {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  
+  .sidebar-option {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+  
+  .section-title {
+    margin-left: 15px;
+    font-size: 11px;
+    color: black;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+    padding: 20px 0;
+  }
+
+  .section-title {
+    display: none;
+  }
+
+  .sidebar-option {
+    justify-content: center;
+    padding: 12px 10px;
+    margin: 2px 8px;
+    border-radius: 8px;
+    border-left: none;
+  }
+
+  .sidebar-option p {
+    display: none;
+  }
+
+  .sidebar-option img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 15px;
+  }
+}
+
+/* Custom scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+
+/* Hamburger Button */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hamburger-icon {
+  width: 24px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bar {
+  width: 100%;
+  height: 3px;
+  background-color: #374151;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.bar-top.open {
+  transform: rotate(45deg) translateY(8px);
+}
+
+.bar-middle.open {
+  opacity: 0;
+}
+
+.bar-bottom.open {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: block;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+    width: 250px;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Keep text visible on mobile */
+  .sidebar-option p {
+    display: block;
+  }
+
+  .section-title {
+    display: block;
+  }
+}
